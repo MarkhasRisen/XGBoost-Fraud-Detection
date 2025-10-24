@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraud Detection System - Banco de Caparas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-center">
+                <img src="data:image/png;base64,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" alt="Banco de Caparas Logo" class="header-logo" />
+                <h1 class="header-title">Fraud Detection</h1>
+            </div>
+        </header>
+
+        <div class="main-wrapper">
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-logo">
+                    <img src="data:image/png;base64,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" alt="Banco de Caparas" />
+                </div>
+                <button class="expand-btn" id="expand-btn" aria-label="Expand sidebar" title="Expand sidebar">
+                    <span class="expand-icon" aria-hidden="true">»</span>
+                </button>
+                <nav class="nav-menu">
+                    <button class="nav-btn active" data-page="transaction">
+                        <span class="nav-icon" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M3 7h18v10H3V7zm2 2v6h14V9H5zm3 8h8v2H8v-2z"/></svg>
+                        </span>
+                        <span class="nav-label">Make transaction</span>
+                    </button>
+                    <button class="nav-btn" data-page="log">
+                        <span class="nav-icon" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M3 5h18v2H3V5zm0 6h18v2H3v-2zm0 6h18v2H3v-2z"/></svg>
+                        </span>
+                        <span class="nav-label">Transaction log</span>
+                    </button>
+                    <button class="nav-btn" data-page="about">
+                        <span class="nav-icon" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M11 9h2V7h-2v2zm0 8h2v-6h-2v6zm1-16C6.48 1 2 5.48 2 11s4.48 10 10 10 10-4.48 10-10S17.52 1 12 1z"/></svg>
+                        </span>
+                        <span class="nav-label">About the model</span>
+                    </button>
+                </nav>
+                <button class="collapse-btn" id="collapse-btn" aria-label="Collapse sidebar">
+                    <span class="collapse-icon" aria-hidden="true">«</span>
+                    <span class="collapse-label">Collapse</span>
+                </button>
+            </aside>
+
+            <main class="main-content">
+                <div id="transaction-page" class="page active">
+                    <div class="form-container">
+                        <div class="logo-container">
+                            <img src="data:image/png;base64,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" alt="Banco de Caparas Logo" class="bank-logo">
+                            <h1 class="form-title">Banco de Caparas</h1>
+                        </div>
+                        
+                        <form id="transaction-form" class="transaction-form">
+                            <!-- Account Information -->
+                            <div class="form-section">
+                                <div class="form-group">
+                                    <label>Account Number</label>
+                                    <input type="text" id="account-number" placeholder="1234-5678" maxlength="9" required>
+                                    <small style="color: #666; font-size: 12px;">Format: xxxx-xxxx (digits only)</small>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Current Balance (₱)</label>
+                                    <input type="text" id="current-balance" placeholder="50,000.00" inputmode="decimal" required>
+                                </div>
+                            </div>
+
+                            <!-- Transaction Details -->
+                            <div class="form-section">
+                                <div class="form-group">
+                                    <label>Transaction Type</label>
+                                    <select id="transaction-type" required>
+                                        <option value="">Select transaction type</option>
+                                        <option value="Wire Transfer">Cash Out / Wire Transfer</option>
+                                        <option value="Credit card payment">Payment</option>
+                                        <option value="Issue a check">Transfer / Check</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Transaction Amount (₱)</label>
+                                    <input type="text" id="transaction-amount" placeholder="10,000.00" inputmode="decimal" required>
+                                </div>
+                            </div>
+
+                            <!-- Destination Account -->
+                            <div class="form-section">
+                                <div class="form-group">
+                                    <label>Destination Account</label>
+                                    <input type="text" id="dest-account" placeholder="5678-9012" maxlength="9">
+                                    <small style="color: #666; font-size: 12px;">Format: xxxx-xxxx (digits only)</small>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Destination Balance (₱)</label>
+                                    <input type="text" id="dest-balance" placeholder="25,000.00" inputmode="decimal">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="submit-btn">Analyze Transaction</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="log-page" class="page">
+                    <div class="dashboard-container">
+                        <div class="dashboard-header">
+                            <h1 class="dashboard-title">Transaction Analytics</h1>
+                            <div class="dashboard-stats">
+                                <div class="stat-card">
+                                    <h3>Total Transactions</h3>
+                                    <p id="total-transactions">0</p>
+                                </div>
+                                <div class="stat-card">
+                                    <h3>Fraudulent</h3>
+                                    <p id="fraud-count">0</p>
+                                </div>
+                                <div class="stat-card">
+                                    <h3>Legitimate</h3>
+                                    <p id="legitimate-count">0</p>
+                                </div>
+                                <div class="stat-card">
+                                    <h3>Fraud Rate</h3>
+                                    <p id="fraud-rate">0%</p>
+                                </div>
+                                <div class="stat-card">
+                                    <h3>Avg Confidence</h3>
+                                    <p id="avg-confidence">0%</p>
+                                </div>
+                                <div class="stat-card">
+                                    <h3>Total Amount</h3>
+                                    <p id="total-amount">₱0</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-grid">
+                            <div class="chart-container">
+                                <h2>Transaction Status Distribution</h2>
+                                <canvas id="fraudPieChart"></canvas>
+                            </div>
+                            <div class="chart-container">
+                                <h2>Amount Distribution</h2>
+                                <canvas id="amountBarChart"></canvas>
+                            </div>
+                            <div class="recent-transactions">
+                                <h2>Recent Transactions</h2>
+                                <div class="table-wrapper">
+                                    <table class="transaction-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Time</th>
+                                                <th>Account number</th>
+                                                <th>Type</th>
+                                                <th>Status</th>
+                                                <th>Severity</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="transaction-tbody">
+                                            </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="about-page" class="page">
+                    <div class="form-container">
+                        <h1 class="form-title">About the Fraud Detection Model</h1>
+                        <p style="margin-bottom:12px;">This app uses a binary XGBoost classifier loaded from <code>xgboost_fraud_detection_model.joblib</code> to predict whether a transaction is fraudulent.</p>
+                        <h3 style="margin:16px 0 8px;">Expected features (11)</h3>
+                        <ul style="margin-left:18px; line-height:1.8;">
+                            <li>step</li>
+                            <li>amount</li>
+                            <li>oldbalanceOrg</li>
+                            <li>newbalanceOrig</li>
+                            <li>oldbalanceDest</li>
+                            <li>newbalanceDest</li>
+                            <li>isFlaggedFraud</li>
+                            <li>type_CASH_OUT</li>
+                            <li>type_DEBIT</li>
+                            <li>type_PAYMENT</li>
+                            <li>type_TRANSFER</li>
+                        </ul>
+                        <h3 style="margin:16px 0 8px;">Transaction type mapping</h3>
+                        <ul style="margin-left:18px; line-height:1.8;">
+                            <li>Cash Out / Wire Transfer → <code>type_CASH_OUT = 1</code></li>
+                            <li>Payment → <code>type_PAYMENT = 1</code></li>
+                            <li>Transfer / Check → <code>type_TRANSFER = 1</code></li>
+                        </ul>
+                        <h3 style="margin:16px 0 8px;">Model behavior</h3>
+                        <ul style="margin-left:18px; line-height:1.8;">
+                            <li>Inputs are normalized/capped around 10M to keep values in distribution.</li>
+                            <li>Very high/low probabilities are gently scaled for realistic confidence display.</li>
+                            <li>Commas in number inputs are UI-only and removed before prediction.</li>
+                        </ul>
+                        <h3 style="margin:16px 0 8px;">Best hyperparameters (XGBoost)</h3>
+                        <ul style="margin-left:18px; line-height:1.8;">
+                            <li><code>colsample_bytree</code>: 0.7936350297118406</li>
+                            <li><code>learning_rate</code>: 0.28767857660247903</li>
+                            <li><code>max_depth</code>: 5</li>
+                            <li><code>n_estimators</code>: 171</li>
+                            <li><code>reg_alpha</code>: 0.5986584841970366</li>
+                            <li><code>subsample</code>: 0.7390046601106091</li>
+                        </ul>
+                        <h3 style="margin:16px 0 8px;">Classification report</h3>
+                        <pre style="background:#f8f8f8; border:1px solid #ddd; padding:12px; border-radius:8px; overflow:auto;">
+precision  recall  f1-score   support
+
+0 (Legitimate)  1.00     1.00     1.00     2,541,782
+1 (Fraud)       0.38     0.99     0.55         3,266
+
+accuracy                            1.00     2,545,048
+macro avg      0.69     0.99     0.77     2,545,048
+weighted avg   1.00     1.00     1.00     2,545,048
+                        </pre>
+                        <h3 style="margin:16px 0 8px;">Confusion matrix (resampled data)</h3>
+                        <table style="border-collapse:collapse;">
+                            <tbody>
+                                <tr>
+                                    <td style="border:1px solid #ddd; padding:6px; font-weight:600; background:#fafafa;">Pred ↓ / True →</td>
+                                    <td style="border:1px solid #ddd; padding:6px;">0</td>
+                                    <td style="border:1px solid #ddd; padding:6px;">1</td>
+                                </tr>
+                                <tr>
+                                    <td style="border:1px solid #ddd; padding:6px; font-weight:600;">0</td>
+                                    <td style="border:1px solid #ddd; padding:6px;">2,536,516</td>
+                                    <td style="border:1px solid #ddd; padding:6px;">5,266</td>
+                                </tr>
+                                <tr>
+                                    <td style="border:1px solid #ddd; padding:6px; font-weight:600;">1</td>
+                                    <td style="border:1px solid #ddd; padding:6px;">39</td>
+                                    <td style="border:1px solid #ddd; padding:6px;">3,227</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p style="margin-top:8px; color: var(--text-light);"><strong>Accuracy (resampled):</strong> 0.997915559942288</p>
+                        <p style="margin-top:8px; color: var(--text-light); font-size:13px;">Note: Class 1 (fraud) is extremely imbalanced; the model is tuned to capture most fraud (high recall) at the cost of precision. Thresholding/business rules may be applied on top.</p>
+                        <div style="margin-top:20px; display:flex; align-items:center; gap:12px;">
+                            <button id="check-api-status" class="submit-btn" style="max-width:220px;">Check API status</button>
+                            <span id="api-status" style="font-weight:600; color: var(--text-light);"></span>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="result-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <h2 id="modal-title">Prediction Result</h2>
+            <div id="modal-body" class="modal-body">
+                </div>
+            <button class="modal-btn" id="modal-close-btn">Close</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
